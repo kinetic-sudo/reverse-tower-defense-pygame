@@ -1,0 +1,53 @@
+"game configuration"
+
+# window size 
+SCREEN_WIDTH = 1280
+SCREEN_HEIGHT= 720
+FPS = 60
+TITLE = "Reverse Tower Defense: Evolution"
+
+# Colors
+BLACK = (0, 0, 0)
+WHITE = (255, 255, 255)
+RED = (255, 0, 0)
+GREEN = (0, 255, 0)
+BLUE = (0, 100, 255)
+YELLOW = (255, 255, 0)
+PURPLE = (150, 0, 255)
+GRAY = (128, 128, 128)
+DARK_GRAY = (64, 64, 64)
+
+# Game settings
+GRID_SIZE = 40
+GRID_WIDTH = SCREEN_WIDTH // GRID_SIZE
+GRID_HEIGHT = SCREEN_HEIGHT // GRID_SIZE
+
+# Resource settings
+STARTING_DNA = 100
+DNA_PER_WAVE = 50
+DNA_PER_MONSTER_REACHED = 20
+
+# Monster settings
+MONSTER_BASE_SPEED = 2.0
+MONSTER_BASE_HP = 100
+MONSTER_BASE_DAMAGE = 10
+
+# Tower settings
+TOWER_RANGE = 150
+TOWER_DAMAGE = 15
+TOWER_FIRE_RATE = 60  # Frames between shots
+
+# Evolution settings
+MUTATION_RATE = 0.15
+CROSSOVER_RATE = 0.7
+POPULATION_SIZE = 20
+ELITE_SIZE = 4
+
+# AI settings
+LEARNING_RATE = 0.01
+NN_HIDDEN_LAYERS = [16, 8]
+
+# Path colors
+PATH_COLOR = (100, 100, 100)
+START_COLOR = GREEN
+GOAL_COLOR = BLUE

@@ -1,0 +1,80 @@
+{
+    "monster_types": {
+      "basic": {
+        "name": "Basic Monster",
+        "hp": 100,
+        "speed": 2.0,
+        "armor": 0,
+        "size": 20,
+        "cost": 25,
+        "description": "Balanced unit"
+      },
+      "speed": {
+        "name": "Speed Demon",
+        "hp": 60,
+        "speed": 4.0,
+        "armor": 0,
+        "size": 15,
+        "cost": 30,
+        "description": "Fast but fragile"
+      },
+      "tank": {
+        "name": "Tank",
+        "hp": 200,
+        "speed": 1.0,
+        "armor": 5,
+        "size": 30,
+        "cost": 50,
+        "description": "Slow but heavily armored"
+      },
+      "swarm": {
+        "name": "Swarm Unit",
+        "hp": 40,
+        "speed": 2.5,
+        "armor": 0,
+        "size": 12,
+        "cost": 20,
+        "description": "Cheap swarm unit"
+      },
+      "stealth": {
+        "name": "Stealth",
+        "hp": 80,
+        "speed": 3.0,
+        "armor": 2,
+        "size": 18,
+        "cost": 40,
+        "description": "Harder to target"
+      },
+      "flying": {
+        "name": "Flyer",
+        "hp": 70,
+        "speed": 3.5,
+        "armor": 0,
+        "size": 16,
+        "cost": 35,
+        "description": "Can take alternative paths"
+      }
+    },
+    "abilities": {
+      "dash": {
+        "name": "Dash",
+        "cooldown": 5.0,
+        "description": "Temporary speed boost"
+      },
+      "shield": {
+        "name": "Shield",
+        "cooldown": 8.0,
+        "description": "Temporary invulnerability"
+      },
+      "cloak": {
+        "name": "Cloak",
+        "cooldown": 10.0,
+        "description": "Become invisible to towers"
+      },
+      "multiply": {
+        "name": "Multiply",
+        "cooldown": 15.0,
+        "description": "Spawn additional units"
+      }
+    }
+  }

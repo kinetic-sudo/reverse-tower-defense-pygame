@@ -1,0 +1,58 @@
+{
+    "levels": [
+      {
+        "id": 1,
+        "name": "Tutorial Valley",
+        "difficulty": "easy",
+        "spawn_point": [1, 9],
+        "goal_point": [30, 9],
+        "towers": [
+          {"x": 12, "y": 6, "type": "basic"},
+          {"x": 12, "y": 12, "type": "basic"},
+          {"x": 18, "y": 7, "type": "basic"},
+          {"x": 18, "y": 11, "type": "basic"},
+          {"x": 24, "y": 9, "type": "basic"}
+        ],
+        "obstacles": []
+      },
+      {
+        "id": 2,
+        "name": "Winding Path",
+        "difficulty": "medium",
+        "spawn_point": [1, 1],
+        "goal_point": [30, 16],
+        "towers": [
+          {"x": 8, "y": 5, "type": "basic"},
+          {"x": 15, "y": 8, "type": "rapid"},
+          {"x": 22, "y": 12, "type": "sniper"},
+          {"x": 10, "y": 13, "type": "basic"},
+          {"x": 18, "y": 4, "type": "splash"}
+        ],
+        "obstacles": [
+          {"x": 10, "y": 8},
+          {"x": 11, "y": 8},
+          {"x": 20, "y": 10},
+          {"x": 20, "y": 11}
+        ]
+      },
+      {
+        "id": 3,
+        "name": "The Gauntlet",
+        "difficulty": "hard",
+        "spawn_point": [1, 9],
+        "goal_point": [30, 9],
+        "towers": [
+          {"x": 5, "y": 9, "type": "rapid"},
+          {"x": 10, "y": 6, "type": "sniper"},
+          {"x": 10, "y": 12, "type": "sniper"},
+          {"x": 15, "y": 9, "type": "splash"},
+          {"x": 20, "y": 6, "type": "basic"},
+          {"x": 20, "y": 12, "type": "basic"},
+          {"x": 25, "y": 9, "type": "rapid"},
+          {"x": 28, "y": 7, "type": "slow"},
+          {"x": 28, "y": 11, "type": "slow"}
+        ],
+        "obstacles": []
+      }
+    ]
+  }

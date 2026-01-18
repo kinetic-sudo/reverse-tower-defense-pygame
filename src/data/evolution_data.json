@@ -1,0 +1,58 @@
+{
+    "gene_pool": {
+      "hp": {
+        "min": 20,
+        "max": 300,
+        "mutation_range": 20,
+        "description": "Health points"
+      },
+      "speed": {
+        "min": 0.5,
+        "max": 6.0,
+        "mutation_range": 0.5,
+        "description": "Movement speed"
+      },
+      "armor": {
+        "min": 0,
+        "max": 10,
+        "mutation_range": 1,
+        "description": "Damage reduction"
+      },
+      "size": {
+        "min": 10,
+        "max": 40,
+        "mutation_range": 3,
+        "description": "Visual size"
+      }
+    },
+    "evolution_parameters": {
+      "population_size": 20,
+      "elite_count": 4,
+      "mutation_rate": 0.15,
+      "crossover_rate": 0.7,
+      "tournament_size": 3
+    },
+    "fitness_weights": {
+      "distance_traveled": 1.0,
+      "damage_taken": -0.5,
+      "time_survived": 0.8,
+      "goal_reached": 100.0
+    },
+    "milestones": [
+      {
+        "generation": 5,
+        "description": "First evolutionary milestone",
+        "reward_dna": 50
+      },
+      {
+        "generation": 10,
+        "description": "Adaptation complete",
+        "reward_dna": 100
+      },
+      {
+        "generation": 20,
+        "description": "Master evolution",
+        "reward_dna": 200
+      }
+    ]
+  }

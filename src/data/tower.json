@@ -1,0 +1,49 @@
+{
+    "tower_types": {
+      "basic": {
+        "name": "Basic Tower",
+        "damage": 15,
+        "range": 150,
+        "fire_rate": 60,
+        "description": "Standard defense tower"
+      },
+      "sniper": {
+        "name": "Sniper Tower",
+        "damage": 40,
+        "range": 250,
+        "fire_rate": 120,
+        "description": "Long range, slow fire rate"
+      },
+      "rapid": {
+        "name": "Rapid Fire",
+        "damage": 8,
+        "range": 100,
+        "fire_rate": 20,
+        "description": "Fast firing, short range"
+      },
+      "splash": {
+        "name": "Splash Tower",
+        "damage": 20,
+        "range": 120,
+        "fire_rate": 80,
+        "splash_radius": 50,
+        "description": "Area damage"
+      },
+      "slow": {
+        "name": "Slow Tower",
+        "damage": 5,
+        "range": 150,
+        "fire_rate": 40,
+        "slow_effect": 0.5,
+        "description": "Slows enemies"
+      }
+    },
+    "targeting_strategies": {
+      "closest": "Target nearest enemy",
+      "weakest": "Target enemy with lowest HP",
+      "strongest": "Target enemy with highest HP",
+      "fastest": "Target fastest enemy",
+      "first": "Target enemy closest to goal",
+      "last": "Target enemy farthest from goal"
+    }
+  }
