@@ -1,9 +1,11 @@
 """Level loading and management"""
 
 import pygame
+import math
 from config import *
 from src.entities.tower import Tower
 from src.systems.pathfinding import PathFinder
+from src.util.glow_effects import draw_glow_line, draw_glow_rect
 
 class Level:
     """Manages level data and rendering"""
@@ -15,6 +17,7 @@ class Level:
         self.path = None
         self.pathfinder = None
         self.towers = []
+        self.path_animation_time = 0.0
     
     def load_level(self, level_num):
         """Load a specific level"""
@@ -64,42 +67,35 @@ class Level:
         """Get the current path"""
         return self.path
     
+    def update(self, dt):
+        """Update level animations"""
+        self.path_animation_time += dt
+    
     def render(self, screen):
-        """Render the level"""
-        # Draw grid
+        """Render the level with modern graphics"""
+        # Draw dark futuristic background
+        screen.fill(DARK_BG)
+        
+        # Draw grid with subtle pattern
         for y in range(GRID_HEIGHT):
             for x in range(GRID_WIDTH):
                 rect = pygame.Rect(x * GRID_SIZE, y * GRID_SIZE, GRID_SIZE, GRID_SIZE)
                 
                 if self.grid[y][x] == 1:
-                    # Obstacle
-                    pygame.draw.rect(screen, GRAY, rect)
+                    # Obstacle - dark metallic with subtle glow
+                    pygame.draw.rect(screen, (40, 40, 50), rect)
+                    pygame.draw.rect(screen, (60, 60, 70), rect, 2)
                 else:
-                    # Walkable
-                    pygame.draw.rect(screen, BLACK, rect)
+                    # Walkable - very dark with subtle grid
+                    pygame.draw.rect(screen, (15, 15, 20), rect)
+                    # Subtle grid lines
+                    if (x + y) % 2 == 0:
+                        pygame.draw.rect(screen, (25, 25, 30), rect)
                 
-                # Grid lines
-                pygame.draw.rect(screen, DARK_GRAY, rect, 1)
+                # Very subtle grid lines
+                pygame.draw.rect(screen, (30, 30, 40), rect, 1)
         
-        # Draw spawn point
-        if self.spawn_point:
-            spawn_rect = pygame.Rect(
-                self.spawn_point[0] * GRID_SIZE,
-                self.spawn_point[1] * GRID_SIZE,
-                GRID_SIZE, GRID_SIZE
-            )
-            pygame.draw.rect(screen, START_COLOR, spawn_rect)
-        
-        # Draw goal point
-        if self.goal_point:
-            goal_rect = pygame.Rect(
-                self.goal_point[0] * GRID_SIZE,
-                self.goal_point[1] * GRID_SIZE,
-                GRID_SIZE, GRID_SIZE
-            )
-            pygame.draw.rect(screen, GOAL_COLOR, goal_rect)
-        
-        # Draw path
+        # Draw glowing path
         if self.path:
             for i in range(len(self.path) - 1):
                 start = (
@@ -110,4 +106,49 @@ class Level:
                     self.path[i+1][0] * GRID_SIZE + GRID_SIZE // 2,
                     self.path[i+1][1] * GRID_SIZE + GRID_SIZE // 2
                 )
-                pygame.draw.line(screen, PATH_COLOR, start, end, 3)
+                
+                # Animated glow effect
+                glow_intensity = int(150 + 50 * math.sin(self.path_animation_time * 3 + i))
+                path_color = (255, 100 + glow_intensity // 3, 0)
+                
+                # Draw glow line
+                draw_glow_line(screen, start, end, path_color, width=4, glow_width=8)
+                # Draw main path line
+                pygame.draw.line(screen, PATH_COLOR, start, end, 4)
+        
+        # Draw spawn point with glow
+        if self.spawn_point:
+            spawn_x = self.spawn_point[0] * GRID_SIZE + GRID_SIZE // 2
+            spawn_y = self.spawn_point[1] * GRID_SIZE + GRID_SIZE // 2
+            
+            # Glow effect
+            glow_radius = 25 + 5 * math.sin(self.path_animation_time * 4)
+            glow_surface = pygame.Surface((GRID_SIZE * 2, GRID_SIZE * 2), pygame.SRCALPHA)
+            pygame.draw.circle(glow_surface, (*START_COLOR, 100), 
+                             (GRID_SIZE, GRID_SIZE), int(glow_radius))
+            screen.blit(glow_surface, (spawn_x - GRID_SIZE, spawn_y - GRID_SIZE))
+            
+            # Main spawn circle
+            pygame.draw.circle(screen, START_COLOR, (spawn_x, spawn_y), GRID_SIZE // 2)
+            pygame.draw.circle(screen, BRIGHT_WHITE, (spawn_x, spawn_y), GRID_SIZE // 2, 3)
+            # Inner glow
+            pygame.draw.circle(screen, NEON_GREEN, (spawn_x, spawn_y), GRID_SIZE // 4)
+        
+        # Draw goal point with glow
+        if self.goal_point:
+            goal_x = self.goal_point[0] * GRID_SIZE + GRID_SIZE // 2
+            goal_y = self.goal_point[1] * GRID_SIZE + GRID_SIZE // 2
+            
+            # Pulsing glow effect
+            glow_radius = 30 + 8 * math.sin(self.path_animation_time * 5)
+            glow_surface = pygame.Surface((GRID_SIZE * 2, GRID_SIZE * 2), pygame.SRCALPHA)
+            pygame.draw.circle(glow_surface, (*GOAL_COLOR, 120), 
+                             (GRID_SIZE, GRID_SIZE), int(glow_radius))
+            screen.blit(glow_surface, (goal_x - GRID_SIZE, goal_y - GRID_SIZE))
+            
+            # Main goal circle
+            pygame.draw.circle(screen, GOAL_COLOR, (goal_x, goal_y), GRID_SIZE // 2)
+            pygame.draw.circle(screen, BRIGHT_WHITE, (goal_x, goal_y), GRID_SIZE // 2, 3)
+            # Inner pulsing core
+            core_size = int(GRID_SIZE // 3 + 3 * math.sin(self.path_animation_time * 6))
+            pygame.draw.circle(screen, NEON_CYAN, (goal_x, goal_y), core_size)

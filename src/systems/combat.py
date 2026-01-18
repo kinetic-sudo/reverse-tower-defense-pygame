@@ -36,6 +36,12 @@ class CombatSystem:
             'lifetime': 0.5
         })
         
+        # Create particle explosion if killed
+        if killed:
+            self.game.particle_system.create_explosion(monster.x, monster.y, NEON_RED, 15)
+        else:
+            self.game.particle_system.create_hit_effect(monster.x, monster.y, NEON_ORANGE)
+        
         return killed
     
     def calculate_damage(self, base_damage, armor):

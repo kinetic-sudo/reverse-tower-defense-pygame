@@ -3,6 +3,7 @@
 import pygame
 import math
 from config import *
+from src.util.asset_manager import get_asset_manager
 
 class Monster:
     """Base class for all monsters"""
@@ -31,6 +32,11 @@ class Monster:
         self.velocity_y = 0
         self.fitness = 0
         self.distance_traveled = 0
+        self.movement_angle = 0  # Angle of movement for sprite rotation
+        
+        # Asset manager for sprites
+        self.asset_manager = get_asset_manager()
+        self.monster_type = self._get_monster_type()
         
     @staticmethod
     def default_genes():
@@ -48,6 +54,22 @@ class Monster:
         """Set the path for this monster to follow"""
         self.path = path
         self.path_index = 0
+    
+    def _get_monster_type(self):
+        """Determine monster type from class name"""
+        class_name = self.__class__.__name__.lower()
+        if 'speed' in class_name:
+            return 'speed'
+        elif 'tank' in class_name:
+            return 'tank'
+        elif 'swarm' in class_name:
+            return 'swarm'
+        elif 'stealth' in class_name:
+            return 'stealth'
+        elif 'flying' in class_name:
+            return 'flying'
+        else:
+            return 'basic'
     
     def update(self, dt):
         """Update monster position and state"""
@@ -73,6 +95,10 @@ class Monster:
             self.velocity_x = (dx / dist) * self.speed * FPS * dt
             self.velocity_y = (dy / dist) * self.speed * FPS * dt
             
+            # Update movement angle for sprite rotation
+            if dist > 0:
+                self.movement_angle = math.atan2(dy, dx)
+            
             self.x += self.velocity_x
             self.y += self.velocity_y
             self.distance_traveled += math.sqrt(self.velocity_x**2 + self.velocity_y**2)
@@ -88,14 +114,33 @@ class Monster:
     
     def render(self, screen):
         """Render the monster"""
-        # Draw monster body
-        pygame.draw.circle(screen, self.color, (int(self.x), int(self.y)), self.size)
+        # Get sprite for this monster type
+        sprite = self.asset_manager.get_monster_sprite(self.monster_type)
+        
+        # Rotate sprite based on movement direction
+        rotated_sprite = self.asset_manager.get_rotated_sprite(sprite, self.movement_angle)
+        
+        # Get sprite dimensions
+        sprite_rect = rotated_sprite.get_rect()
+        
+        # Scale sprite to match monster size (maintain aspect ratio)
+        scale_factor = self.size * 2 / max(sprite_rect.width, sprite_rect.height)
+        new_width = int(sprite_rect.width * scale_factor)
+        new_height = int(sprite_rect.height * scale_factor)
+        
+        if new_width > 0 and new_height > 0:
+            scaled_sprite = pygame.transform.scale(rotated_sprite, (new_width, new_height))
+            sprite_rect = scaled_sprite.get_rect(center=(int(self.x), int(self.y)))
+            screen.blit(scaled_sprite, sprite_rect)
+        else:
+            # Fallback to circle if scaling fails
+            pygame.draw.circle(screen, self.color, (int(self.x), int(self.y)), self.size)
         
         # Draw HP bar
         bar_width = self.size * 2
         bar_height = 4
         bar_x = self.x - bar_width // 2
-        bar_y = self.y - self.size - 10
+        bar_y = self.y - self.size - 15
         
         # Background
         pygame.draw.rect(screen, DARK_GRAY, (bar_x, bar_y, bar_width, bar_height))

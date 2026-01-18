@@ -1,14 +1,13 @@
 """Event handling for user input"""
 
 import pygame
+from config import SCREEN_WIDTH
 
 class EventHandler:
     """Handles all user input events"""
     
     def __init__(self, game):
         self.game = game
-        self.mouse_pos = (0, 0)
-        self.mouse_pressed = False
     
     def handle_events(self):
         """Process all pygame events"""
@@ -22,11 +21,8 @@ class EventHandler:
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 self.handle_mousedown(event)
             
-            elif event.type == pygame.MOUSEBUTTONUP:
-                self.handle_mouseup(event)
-            
-            elif event.type == pygame.MOUSEMOTION:
-                self.mouse_pos = event.pos
+            elif event.type == pygame.TEXTINPUT:
+                self.game.input_handler.handle_text_input(event.text)
     
     def handle_keydown(self, event):
         """Handle key press events"""
@@ -35,39 +31,45 @@ class EventHandler:
         # Global keys
         if event.key == pygame.K_ESCAPE:
             if state == "PLAYING":
-                self.game.state_manager.change_state("PAUSED")
-            elif state == "PAUSED":
-                self.game.state_manager.change_state("PLAYING")
-            elif state == "GENE_LAB":
-                self.game.state_manager.go_back()
+                self.game.state_manager.change_state("MENU")
+            elif state == "GAME_OVER":
+                self.game.state_manager.change_state("MENU")
         
         # Menu state
         if state == "MENU":
-            if event.key == pygame.K_SPACE:
-                self.game.state_manager.change_state("PLAYING")
-                self.game.level.load_level(1)
+            pass  # Mouse clicks handled separately
         
         # Playing state
         if state == "PLAYING":
-            if event.key == pygame.K_g:
-                self.game.state_manager.change_state("GENE_LAB")
-            elif event.key == pygame.K_SPACE:
-                self.game.spawning_system.start_wave()
+            # Letter guessing
+            self.game.input_handler.handle_keydown(event.key)
+            
+            # Next word after win
+            if event.key == pygame.K_SPACE and self.game.game_won:
+                self.game.new_word()
+            
+            # Restart after loss
+            if event.key == pygame.K_r and self.game.game_lost:
+                self.game.new_word()
+        
+        # Game over state
+        if state == "GAME_OVER":
+            if event.key == pygame.K_r:
+                self.game.state_manager.change_state("MENU")
     
     def handle_mousedown(self, event):
         """Handle mouse button down"""
-        self.mouse_pressed = True
         state = self.game.state_manager.current_state
         
-        if state == "PLAYING":
-            self.game.monster_shop.handle_click(event.pos)
-        elif state == "GENE_LAB":
-            self.game.gene_lab.handle_click(event.pos)
-    
-    def handle_mouseup(self, event):
-        """Handle mouse button up"""
-        self.mouse_pressed = False
-    
-    def get_mouse_pos(self):
-        """Get current mouse position"""
-        return self.mouse_pos
+        if state == "MENU":
+            # Check difficulty button clicks
+            difficulties = ["EASY", "MEDIUM", "HARD"]
+            y_start = 300
+            
+            for i, diff in enumerate(difficulties):
+                y = y_start + i * 80
+                button_rect = pygame.Rect(SCREEN_WIDTH // 2 - 100, y, 200, 60)
+                
+                if button_rect.collidepoint(event.pos):
+                    self.game.start_new_game(diff)
+                    break

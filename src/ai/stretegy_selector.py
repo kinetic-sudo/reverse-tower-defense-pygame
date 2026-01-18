@@ -1,7 +1,7 @@
 """AI strategy selection and adaptation"""
 
 import numpy as np
-from src.ai.neural_network import NeuralNetwork
+from src.ai.neutral_network import NeuralNetwork
 
 class StrategySelector:
     """Selects and adapts strategies using neural network"""
